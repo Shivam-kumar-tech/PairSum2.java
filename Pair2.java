@@ -1,17 +1,17 @@
 import java.util.*;
 public class Pair2 {
     public static boolean pairsum(ArrayList<Integer> list , int target){
-        int Bp = -1;
-        for(int i =0 ; i< list.size(); i++){
+        int Bp = -1;//Breaking Point where Condition break
+        for(int i =0 ; i< list.size(); i++){//To find breaking point, for use in Finding smallest and largest element in list
             if(list.get(i) > list.get(i+1)){
                 Bp = i;
-                break;
+                break;//to exit from loop
 
             }
         }
         int n = list.size();
-        int rp = Bp;
-        int lp = Bp + 1;
+        int rp = Bp;//Largest element
+        int lp = Bp + 1;//Smallest element
         while(lp != rp){
             if(list.get(lp) + list.get(rp) == target){
                 return true;
